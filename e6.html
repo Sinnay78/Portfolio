@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets personnels — Portfolio BTS SIO</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Grille des TPs ── */
+    .tp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .tp-card {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s, border-color .2s;
+    }
+
+    .tp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--sage), var(--violet));
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .tp-card:hover {
+      background: var(--surface);
+      border-color: var(--border-md);
+    }
+
+    .tp-card:hover::before {
+      opacity: 1;
+    }
+
+    .tp-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: var(--sage-dim);
+      border: 1px solid rgba(130,166,138,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage-light);
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .tp-body {
+      flex: 1;
+    }
+
+    .tp-meta {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .tp-number {
+      font-size: .65rem;
+      color: var(--text-3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .tp-tag {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: 20px;
+      font-size: .68rem;
+      background: var(--violet-dim);
+      color: var(--violet-light);
+      border: 1px solid rgba(157,143,192,.2);
+    }
+
+    .tp-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: .6rem;
+      letter-spacing: -.01em;
+    }
+
+    .tp-desc {
+      font-size: .86rem;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+
+    .tp-footer {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .tp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .65rem;
+      border-radius: 20px;
+      font-size: .7rem;
+      background: var(--surface);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+
+    .section-label-row {
+      font-size: .68rem;
+      font-weight: 400;
+      color: var(--text-3);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .section-label-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .tp-card { flex-direction: column; gap: 1rem; padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Portfolio <span>— BTS SIO SLAM</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+      <li><a href="bts.html">BTS</a></li>
+      <li><a href="e5.html">Épreuve E5</a></li>
+      <li><a href="e6.html" class="active">Épreuve E6</a></li>
+      <li><a href="veille.html">Veille techno</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header reveal">
+    <p class="page-tag">Épreuve E6</p>
+    <h1 class="page-title">Travaux Pratiques</h1>
+    <p class="page-subtitle">Travaux pratiques réalisés en formation BTS SIO, couvrant l'administration système et la gestion de parc informatique.</p>
+  </header>
+
+  <div class="page-divider"></div>
+
+  <main class="page-content">
+
+    <p class="section-label-row reveal">Travaux pratiques — BTS SIO SLAM</p>
+
+    <div class="tp-grid">
+
+      <!-- TP 1 : Windows Server RADIUS -->
+      <div class="tp-card reveal">
+        <div class="tp-icon">🖥️</div>
+        <div class="tp-body">
+          <div class="tp-meta">
+            <span class="tp-number">TP 01</span>
+            <span class="tp-tag">Windows Server</span>
+            <span class="tp-tag">Réseau</span>
+          </div>
+          <p class="tp-title">TP Windows Server RADIUS</p>
+          <p class="tp-desc">
+            Ce TP porte sur l'installation et la configuration du service NPS (Network Policy Server) sur Windows Server 2019.
+            L'objectif est de mettre en place un serveur RADIUS permettant de centraliser l'authentification des équipements réseau,
+            notamment les bornes Wi-Fi. Le TP couvre la création d'un client RADIUS, la définition de stratégies d'accès réseau,
+            la configuration des conditions d'autorisation, ainsi que la création et le test d'un compte utilisateur pour valider
+            le bon fonctionnement de l'ensemble de la solution.
+          </p>
+          <div class="tp-footer">
+            <span class="tp-chip">🛠️ NPS / RADIUS</span>
+            <span class="tp-chip">🪟 Windows Server 2019</span>
+            <span class="tp-chip">📶 Authentification Wi-Fi</span>
+          </div>
+        </div>
+      </div>
+
+<!-- TP 03 : Active Directory -->
+<a href="TP-Active Directory.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">🏢</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 03</span>
+      <span class="tp-tag">Windows Server</span>
+      <span class="tp-tag">Active Directory</span>
+    </div>
+
+    <p class="tp-title">Installation d'Active Directory</p>
+
+    <p class="tp-desc">
+      Installation du rôle Active Directory Domain Services sur Windows Server 2019.
+      Création d'une nouvelle forêt, promotion du serveur en contrôleur de domaine,
+      configuration DNS et mise en place du domaine de l'entreprise.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">🪟 Windows Server 2019</span>
+      <span class="tp-chip">🏢 Active Directory</span>
+      <span class="tp-chip">🌐 DNS</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 04 : Administration Active Directory -->
+<a href="TP-Active Directory Part-2.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">👤</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 04</span>
+      <span class="tp-tag">Active Directory</span>
+      <span class="tp-tag">Administration</span>
+    </div>
+
+    <p class="tp-title">Gestion des utilisateurs et DNS</p>
+
+    <p class="tp-desc">
+      Création et administration d'utilisateurs Active Directory,
+      ajout aux groupes administrateurs, gestion des droits d'accès,
+      création de zones DNS directes et inversées et configuration
+      de la résolution de noms.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">👥 Utilisateurs</span>
+      <span class="tp-chip">🔐 Groupes</span>
+      <span class="tp-chip">🌐 DNS</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 05 : GPO -->
+<a href="TP-GPO.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">⚙️</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 05</span>
+      <span class="tp-tag">Active Directory</span>
+      <span class="tp-tag">GPO</span>
+    </div>
+
+    <p class="tp-title">Mise en place de stratégies de groupe</p>
+
+    <p class="tp-desc">
+      Configuration et déploiement de stratégies de groupe (GPO)
+      afin d'administrer automatiquement les postes du domaine,
+      renforcer la sécurité et centraliser la gestion des utilisateurs.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">⚙️ GPO</span>
+      <span class="tp-chip">🔒 Sécurité</span>
+      <span class="tp-chip">🏢 Domaine</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 06 : PowerShell -->
+<a href="PowerShell PART1.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">💻</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 06</span>
+      <span class="tp-tag">PowerShell</span>
+      <span class="tp-tag">Automatisation</span>
+    </div>
+
+    <p class="tp-title">Administration Active Directory avec PowerShell</p>
+
+    <p class="tp-desc">
+      Utilisation de PowerShell pour automatiser des tâches
+      d'administration système : création d'utilisateurs,
+      création de groupes, gestion des comptes Active Directory
+      et manipulation de fichiers CSV.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">💻 PowerShell</span>
+      <span class="tp-chip">👥 Utilisateurs</span>
+      <span class="tp-chip">📂 CSV</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 07 : Supervision PowerShell -->
+<a href="PowerShell PART2.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">📡</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 07</span>
+      <span class="tp-tag">PowerShell</span>
+      <span class="tp-tag">Supervision</span>
+    </div>
+
+    <p class="tp-title">Diagnostic réseau et supervision système</p>
+
+    <p class="tp-desc">
+      Développement de scripts PowerShell permettant de surveiller
+      les services critiques du serveur, tester la connectivité réseau,
+      vérifier l'état des machines et générer automatiquement des
+      rapports d'infrastructure.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">📡 Réseau</span>
+      <span class="tp-chip">📊 Reporting</span>
+      <span class="tp-chip">🖥️ Services</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 08 : Heartbeat -->
+<a href="heartbeat.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">❤️</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 08</span>
+      <span class="tp-tag">Linux</span>
+      <span class="tp-tag">Heartbeat</span>
+    </div>
+
+    <p class="tp-title">Haute disponibilité avec Heartbeat</p>
+
+    <p class="tp-desc">
+      Mise en place d'une architecture haute disponibilité sous Linux
+      avec Heartbeat. Configuration d'une adresse IP virtuelle et test
+      du basculement automatique entre deux serveurs web en cas de panne.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">🐧 Debian</span>
+      <span class="tp-chip">❤️ Heartbeat</span>
+      <span class="tp-chip">🔄 Failover</span>
+    </div>
+  </div>
+</div>
+</a>
+
+<!-- TP 09 : HAProxy -->
+<a href="HAproject.docx" class="tp-card reveal" target="_blank">
+  <div class="tp-icon">⚖️</div>
+  <div class="tp-body">
+    <div class="tp-meta">
+      <span class="tp-number">TP 09</span>
+      <span class="tp-tag">Linux</span>
+      <span class="tp-tag">HAProxy</span>
+    </div>
+
+    <p class="tp-title">Répartition de charge avec HAProxy</p>
+
+    <p class="tp-desc">
+      Déploiement d'une infrastructure comprenant deux serveurs web,
+      deux serveurs HAProxy et une IP virtuelle. Configuration du
+      load balancing, vérification du fonctionnement des services et
+      tests de continuité de service.
+    </p>
+
+    <div class="tp-footer">
+      <span class="tp-chip">⚖️ Load Balancing</span>
+      <span class="tp-chip">🐧 Debian</span>
+      <span class="tp-chip">🌐 HAProxy</span>
+    </div>
+  </div>
+</div>
+</a>
+
+      <!-- TP 2 : OCS - GLPI -->
+      <div class="tp-card reveal">
+        <div class="tp-icon">📦</div>
+        <div class="tp-body">
+          <div class="tp-meta">
+            <span class="tp-number">TP 02</span>
+            <span class="tp-tag">Linux / Debian</span>
+            <span class="tp-tag">Parc informatique</span>
+          </div>
+          <p class="tp-title">TP OCS - GLPI (Documentation)</p>
+          <p class="tp-desc">
+            Ce TP porte sur le déploiement d'une solution complète de gestion de parc informatique sur une machine virtuelle Debian.
+            Il couvre la configuration réseau de la VM, l'installation des services nécessaires (Apache2, MariaDB),
+            ainsi que le déploiement d'OCS Inventory et de GLPI. La base de données <em>ocsweb</em> est créée et paramétrée,
+            les modules Perl et PHP requis sont installés, et le plugin OCS est intégré à GLPI pour permettre
+            l'inventaire automatique des machines du parc.
+          </p>
+          <div class="tp-footer">
+            <span class="tp-chip">🐧 Debian</span>
+            <span class="tp-chip">📊 GLPI</span>
+            <span class="tp-chip">🔍 OCS Inventory</span>
+            <span class="tp-chip">🗄️ MariaDB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <strong>Yannis Couvet</strong>
+      Portfolio BTS SIO SLAM — 2024 / 2026
+    </div>
+    <div class="footer-right">
+      <span class="footer-contact">Une question ?</span>
+      <a href="https://linkedin.com" target="_blank" class="linkedin-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

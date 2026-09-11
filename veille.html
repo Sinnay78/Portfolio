@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille technologique — Portfolio BTS SIO</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Carte veille ── */
+    .veille-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s, border-color .2s;
+    }
+
+    .veille-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--violet), var(--sage));
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .veille-card:hover {
+      background: var(--surface);
+      border-color: var(--border-md);
+    }
+
+    .veille-card:hover::before {
+      opacity: 1;
+    }
+
+    .veille-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: var(--violet-dim);
+      border: 1px solid rgba(157,143,192,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .veille-body {
+      flex: 1;
+    }
+
+    .veille-meta {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .veille-type {
+      font-size: .65rem;
+      color: var(--text-3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .veille-tag {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: 20px;
+      font-size: .68rem;
+      background: var(--violet-dim);
+      color: var(--violet-light);
+      border: 1px solid rgba(157,143,192,.2);
+    }
+
+    .veille-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: .6rem;
+      letter-spacing: -.01em;
+    }
+
+    .veille-desc {
+      font-size: .86rem;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+
+    .veille-footer {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .veille-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .65rem;
+      border-radius: 20px;
+      font-size: .7rem;
+      background: var(--surface);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+
+    .section-label-row {
+      font-size: .68rem;
+      font-weight: 400;
+      color: var(--text-3);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .section-label-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .veille-card { flex-direction: column; gap: 1rem; padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Portfolio <span>— BTS SIO SLAM</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+      <li><a href="bts.html">BTS</a></li>
+      <li><a href="e5.html">Épreuve E5</a></li>
+      <li><a href="e6.html">Épreuve E6</a></li>
+      <li><a href="veille.html" class="active">Veille techno</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header reveal">
+    <p class="page-tag">Veille technologique</p>
+    <h1 class="page-title">Veille technologique</h1>
+    <p class="page-subtitle">Travail de recherche et de synthèse sur une thématique informatique d'actualité.</p>
+  </header>
+
+  <div class="page-divider"></div>
+
+  <main class="page-content">
+
+    <p class="section-label-row reveal">Document de veille</p>
+
+    <div class="veille-card reveal">
+      <div class="veille-icon">🔗</div>
+      <div class="veille-body">
+        <div class="veille-meta">
+          <span class="veille-type">Veille</span>
+          <span class="veille-tag">Blockchain</span>
+          <span class="veille-tag">Finance décentralisée</span>
+        </div>
+        <p class="veille-title">Évolution de la Blockchain et de la Finance Défiscalisée</p>
+        <p class="veille-desc">
+          Ce document de veille technologique porte sur l'évolution de la blockchain et de la finance décentralisée (DeFi).
+          Il explore les fondements de la technologie blockchain, son fonctionnement en tant que registre distribué et immuable,
+          ainsi que son rôle croissant dans l'essor des cryptomonnaies et des protocoles financiers décentralisés.
+          La veille s'intéresse également aux enjeux fiscaux et réglementaires qui entourent ces nouveaux usages,
+          dans un contexte où les États cherchent à encadrer un écosystème en pleine expansion.
+        </p>
+        <div class="veille-footer">
+          <span class="veille-chip">⛓️ Blockchain</span>
+          <span class="veille-chip">💹 DeFi</span>
+          <span class="veille-chip">🪙 Cryptomonnaies</span>
+          <span class="veille-chip">⚖️ Fiscalité</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <strong>Yannis Couvet</strong>
+      Portfolio BTS SIO SLAM — 2024 / 2026
+    </div>
+    <div class="footer-right">
+      <span class="footer-contact">Une question ?</span>
+      <a href="https://linkedin.com" target="_blank" class="linkedin-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
