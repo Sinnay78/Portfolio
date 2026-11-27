@@ -5,345 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio — Yannis Couvet - BTS SIO SLAM</title>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* ── Hero ── */
-    .hero {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 4rem;
-      padding: calc(var(--nav-h) + 4.5rem) 2.5rem 4rem;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .hero-left {
-      animation: fadeUp .6s .1s both;
-    }
-
-    .hero-tag {
-      font-size: .7rem;
-      font-weight: 400;
-      color: var(--sage);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-name {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -.025em;
-      color: var(--text);
-      margin-bottom: .5rem;
-    }
-
-    .hero-name .accent { color: var(--sage-light); }
-
-    .hero-role {
-      font-size: 1rem;
-      font-weight: 300;
-      color: var(--violet-light);
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-bio {
-      font-size: .92rem;
-      line-height: 1.8;
-      color: var(--text-2);
-      margin-bottom: 2.25rem;
-      max-width: 400px;
-    }
-
-    .hero-bio strong { color: var(--text); font-weight: 400; }
-
-    .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
-
-    /* ── Profil Card ── */
-    .hero-right {
-      animation: fadeUp .6s .25s both;
-    }
-
-    .profile-card {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .card-topbar {
-      padding: .85rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: .45rem;
-    }
-
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--surface); }
-    .dot-active { background: var(--sage); opacity: .8; }
-
-    .card-topbar-label {
-      margin-left: auto;
-      font-size: .65rem;
-      color: var(--text-3);
-      letter-spacing: .06em;
-    }
-
-    .card-rows { padding: 1.25rem; display: flex; flex-direction: column; }
-
-    .card-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: .85rem 0;
-      border-bottom: 1px solid var(--border);
-      gap: 1rem;
-    }
-    .card-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .card-row:first-child { padding-top: 0; }
-
-    .row-key {
-      font-size: .72rem;
-      font-weight: 400;
-      color: var(--text-3);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .row-val {
-      font-size: .84rem;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .chip {
-      display: inline-block;
-      padding: .18rem .6rem;
-      border-radius: 20px;
-      font-size: .7rem;
-      font-weight: 400;
-    }
-    .chip-sage { background: var(--sage-dim); color: var(--sage-light); border: 1px solid rgba(130,166,138,.22); }
-    .chip-violet { background: var(--violet-dim); color: var(--violet-light); border: 1px solid rgba(157,143,192,.2); }
-
-    .chips { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end; }
-
-    /* ── Grid aperçu ── */
-    .preview {
-      padding: 0 2.5rem 4rem;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .section-label {
-      font-size: .68rem;
-      font-weight: 400;
-      color: var(--text-3);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-    }
-    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .pcard {
-      background: var(--bg-2);
-      padding: 1.5rem;
-      text-decoration: none;
-      display: block;
-      position: relative;
-      overflow: hidden;
-      transition: background .2s;
-    }
-
-    .pcard:hover { background: var(--surface); }
-
-    .pcard::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--sage), var(--violet));
-      opacity: 0;
-      transition: opacity .2s;
-    }
-    .pcard:hover::after { opacity: 1; }
-
-    .pcard-num {
-      font-size: .62rem;
-      color: var(--text-3);
-      letter-spacing: .1em;
-      margin-bottom: .85rem;
-    }
-
-    .pcard-title {
-      font-size: .9rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: .35rem;
-      transition: color .2s;
-    }
-    .pcard:hover .pcard-title { color: var(--sage-light); }
-
-    .pcard-desc {
-      font-size: .78rem;
-      color: var(--text-2);
-      line-height: 1.6;
-    }
-
-    .pcard-arrow {
-      position: absolute;
-      bottom: 1.25rem; right: 1.25rem;
-      font-size: .75rem;
-      color: var(--sage);
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity .2s, transform .2s;
-    }
-    .pcard:hover .pcard-arrow { opacity: 1; transform: translateX(0); }
-
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: calc(var(--nav-h) + 2.5rem); }
-      .hero-right { order: -1; }
-    }
-
-    @media (max-width: 540px) {
-      .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-    }
-
-    /* ── About strip ── */
-    .about-strip {
-      border-top: 1px solid var(--border);
-      padding: 3.5rem 2.5rem 4rem;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .section-label {
-      font-size: .68rem;
-      font-weight: 400;
-      color: var(--text-3);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .about-title {
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -.02em;
-      margin-bottom: 1rem;
-    }
-
-    .about-desc {
-      font-size: .9rem;
-      line-height: 1.8;
-      color: var(--text-2);
-      margin-bottom: 1.5rem;
-      max-width: 500px;
-    }
-
-    .about-desc strong { color: var(--text); font-weight: 400; }
-
-    .about-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-
-    /* ── CV card ── */
-    .about-cv { padding-top: 2rem; }
-
-    .cv-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-decoration: none;
-      width: 240px;
-      transition: background .2s, border-color .2s, transform .15s;
-      position: relative;
-    }
-
-    .cv-card:hover {
-      background: var(--surface);
-      border-color: var(--border-md);
-      transform: translateY(-2px);
-    }
-
-    .cv-card-icon {
-      width: 40px; height: 40px;
-      border-radius: 8px;
-      background: var(--sage-dim);
-      border: 1px solid rgba(130,166,138,.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--sage-light);
-      flex-shrink: 0;
-    }
-
-    .cv-card-text {
-      display: flex;
-      flex-direction: column;
-      gap: .2rem;
-    }
-
-    .cv-card-title {
-      font-size: .85rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .cv-card-sub {
-      font-size: .72rem;
-      color: var(--text-2);
-    }
-
-    .cv-card-arrow {
-      position: absolute;
-      right: 1.25rem;
-      font-size: .8rem;
-      color: var(--sage);
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity .2s, transform .2s;
-    }
-
-    .cv-card:hover .cv-card-arrow { opacity: 1; transform: translateX(0); }
-
-    @media (max-width: 700px) {
-      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
-      .about-cv { padding-top: 0; }
-      .cv-card { width: 100%; }
-      .about-strip { padding-left: 1.25rem; padding-right: 1.25rem; }
-    }
-  </style>
 </head>
 <body>
 
@@ -351,8 +12,6 @@
     <a href="index.html" class="nav-logo">Portfolio <span>— Yannis Couvet</span></a>
     <ul class="nav-links">
       <li><a href="index.html" class="active">Accueil</a></li>
-      <li><a href="apropos.html">À propos</a></li>
-      <li><a href="bts.html">BTS SIO</a></li>
       <li><a href="e5.html">Épreuve E5</a></li>
       <li><a href="e6.html">Épreuve E6</a></li>
       <li><a href="veille.html">Veille technologique</a></li>
@@ -376,7 +35,7 @@
       </p>
       <div class="hero-actions">
         <a href="e5.html" class="btn btn-primary">Mes projets</a>
-        <a href="apropos.html" class="btn btn-ghost">À propos</a>
+        <a href="#apropos" class="btn btn-ghost">À propos</a>
       </div>
     </div>
 
@@ -386,7 +45,7 @@
           <div class="dot"></div>
           <div class="dot"></div>
           <div class="dot dot-active"></div>
-          <span class="card-topbar-label">profil.json</span>
+          <span class="card-topbar-label">Profil professionnel</span>
         </div>
         <div class="card-rows">
           <div class="card-row">
@@ -424,7 +83,7 @@
     </div>
   </section>
 
-  <section class="about-strip">
+  <section class="about-strip" id="apropos">
     <div class="about-inner">
       <div class="about-text reveal">
         <p class="section-label">À propos</p>
@@ -432,7 +91,7 @@
         <p class="about-desc">
           21 ans, actuellement en <strong>BTS SIO option SLAM</strong> à l'école <strong>IRIS</strong> (Paris).
           Je réalise mon alternance au sein de <strong>GSK</strong>, où je contribue au développement
-          de scripts pour automatiser des taches sur le logiciel Excel. Passionné par le développement logiciel,
+          de scripts pour automatiser des tâches sur le logiciel Excel. Passionné par le développement logiciel,
           je cherche constamment à monter en compétences sur des technologies modernes.
         </p>
         <div class="about-tags">
@@ -463,6 +122,20 @@
     </div>
   </section>
 
+  <section class="about-strip" id="bts">
+    <p class="section-label">Formation</p>
+    <h2 class="about-title">BTS SIO — Option SLAM</h2>
+    <p class="about-desc">Le BTS Services Informatiques aux Organisations est une formation de deux ans consacrée aux métiers de l’informatique. L’option SLAM (Solutions Logicielles et Applications Métiers) est orientée vers le développement d’applications.</p>
+    <div class="home-grid">
+      <article class="info-card"><h3>Développement logiciel</h3><p>Conception, programmation et maintenance d’applications web et métiers.</p></article>
+      <article class="info-card"><h3>Bases de données</h3><p>Modélisation, gestion et interrogation des données avec SQL.</p></article>
+      <article class="info-card"><h3>Professionnalisation</h3><p>Mise en pratique des compétences en formation et en alternance.</p></article>
+    </div>
+  </section>
+  <section class="about-strip"><p class="section-label">Portfolio</p><h2 class="about-title">Mes travaux et réalisations</h2><div class="home-grid">
+  <a class="info-card" href="e5.html"><h3>Épreuve E5 →</h3><p>Projets et travaux présentés dans le cadre du BTS.</p></a>
+  <a class="info-card" href="e6.html"><h3>Épreuve E6 →</h3><p>Réalisations et travaux pratiques.</p></a>
+  <a class="info-card" href="veille.html"><h3>Veille technologique →</h3><p>Recherches et synthèses sur les évolutions informatiques.</p></a></div></section>
   <footer>
     <div class="footer-left">
       <strong>Yannis Couvet</strong>
@@ -479,9 +152,6 @@
     </div>
   </footer>
 
-  <script src="nav.js"></script>
-  <script>
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  </script>
+
 </body>
 </html>
